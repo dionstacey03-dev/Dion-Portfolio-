@@ -39,7 +39,7 @@ export default async function handler(req, res) {
       upstream = await fetch('https://api.groq.com/openai/v1/audio/speech', {
         method: 'POST', signal: controller.signal,
         headers: { Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ model: 'canopylabs/orpheus-v1-english', voice: 'tara', input: text, response_format: 'wav' })
+        body: JSON.stringify({ model: 'canopylabs/orpheus-v1-english', voice: 'hannah', input: text, response_format: 'wav' })
       })
       if (upstream.ok) audio = Buffer.from(await upstream.arrayBuffer())
     } finally { clearTimeout(timer) }

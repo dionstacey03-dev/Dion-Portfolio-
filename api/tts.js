@@ -39,12 +39,16 @@ export default async function handler(req, res) {
       upstream = await fetch('https://api.groq.com/openai/v1/audio/speech', {
         method: 'POST', signal: controller.signal,
         headers: { Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ model: 'canopylabs/orpheus-v1-english', voice: 'hannah', input: text, response_format: 'wav' })
+        body: JSON.stringify({ model: 'canopylabs/orpheus-v1-english', voice: 'tara', input: text, response_format: 'wav' })
       })
       if (upstream.ok) audio = Buffer.from(await upstream.arrayBuffer())
     } finally { clearTimeout(timer) }
     if (!upstream.ok) {
-      const message = upstream.status === 401 ? 'Groq rejected the API key.' : upstream.status === 429 ? 'Groq voice generation is rate limited. Please try again shortly.' : 'Groq voice generation failed (status ' + upstream.status + ').'
+      const details = await upstream.text().catch(() => '')
+      let providerMessage = ''
+      try { providerMessage = JSON.parse(details)?.error?.message || JSON.parse(details)?.message || '' } catch { providerMessage = '' }
+      const message = upstream.status === 401 ? 'Groq rejected the API key.' : upstream.status === 429 ? 'Groq voice generation is rate limited. Please try again shortly.' : providerMessage ? 'Groq TTS: ' + providerMessage.slice(0, 240) : 'Groq voice generation failed (status ' + upstream.status + ').'
+      console.error('Groq TTS rejected request:', { status: upstream.status, message: providerMessage.slice(0, 240) })
       return res.status(502).json({ error: message })
     }
     res.setHeader('Content-Type', 'audio/wav')

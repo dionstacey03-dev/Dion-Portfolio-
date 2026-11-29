@@ -11,7 +11,6 @@ export default function JarvisDemo() {
   const [listening,setListening] = useState(false)
   const [voiceEnabled,setVoiceEnabled] = useState(() => { try { return localStorage.getItem('jarvis-voice-enabled') === 'true' } catch { return false } })
   const [voiceStatus,setVoiceStatus] = useState('')
-  const voiceReady = useRef(false)
   const [voiceSupported] = useState(() => 'speechSynthesis' in window)
   const [micSupported] = useState(() => Boolean(window.SpeechRecognition || window.webkitSpeechRecognition))
   const [availableVoices,setAvailableVoices] = useState([])
@@ -68,7 +67,6 @@ export default function JarvisDemo() {
       try {
         synth.resume()
         synth.speak(utterance)
-        voiceReady.current = true
         setVoiceStatus('Starting voice…')
       } catch {
         setVoiceStatus('Tap Test voice to enable audio')
@@ -81,7 +79,6 @@ export default function JarvisDemo() {
     if (!('speechSynthesis' in window)) return
     setError('')
     setVoiceStatus('Testing voice…')
-    voiceReady.current = true
     // This call is deliberately made directly inside the tap handler for iOS Safari.
     window.speechSynthesis.cancel()
     const utterance = new SpeechSynthesisUtterance('Hello. JARVIS systems are online and ready.')

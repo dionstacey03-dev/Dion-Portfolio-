@@ -11,102 +11,67 @@ export default function JarvisDemo() {
   const [listening,setListening] = useState(false)
   const [voiceEnabled,setVoiceEnabled] = useState(() => { try { return localStorage.getItem('jarvis-voice-enabled') === 'true' } catch { return false } })
   const [voiceStatus,setVoiceStatus] = useState('')
-  const [voiceSupported] = useState(() => 'speechSynthesis' in window)
   const [micSupported] = useState(() => Boolean(window.SpeechRecognition || window.webkitSpeechRecognition))
-  const [availableVoices,setAvailableVoices] = useState([])
-  const [selectedVoice,setSelectedVoice] = useState(() => { try { return localStorage.getItem('jarvis-voice-choice') || 'auto' } catch { return 'auto' } })
-  useEffect(() => {
-    if (!('speechSynthesis' in window)) return () => { recognition.current?.abort() }
-    const synth = window.speechSynthesis
-    const loadVoices = () => {
-      const voices = synth.getVoices().filter(v => /^en[-_]/i.test(v.lang))
-      setAvailableVoices(voices)
-      if (voices.length) setVoiceStatus('Voice ready')
-    }
-    loadVoices()
-    synth.addEventListener?.('voiceschanged', loadVoices)
-    // iOS may populate its voice list after the page has loaded.
-    const retry = window.setInterval(loadVoices, 500)
-    window.setTimeout(() => window.clearInterval(retry), 5000)
-    return () => {
-      window.clearInterval(retry)
-      synth.removeEventListener?.('voiceschanged', loadVoices)
-      recognition.current?.abort()
-      synth.cancel()
-    }
-  }, [])
-  function chooseVoice(voices) {
-    return (selectedVoice !== 'auto' ? voices.find(v => `${v.voiceURI}|${v.name}|${v.lang}` === selectedVoice) : null)
-      || voices.find(v => /en[-_]GB/i.test(v.lang))
-      || voices.find(v => /en[-_]US/i.test(v.lang))
-      || voices.find(v => /^en[-_]/i.test(v.lang))
-      || null
+  const audioRef = useRef(null)
+  const speechQueue = useRef(Promise.resolve())
+  useEffect(() => () => { recognition.current?.abort(); if (audioRef.current) { audioRef.current.pause(); audioRef.current.src = '' } }, [])
+  function unlockAudioFromTap() {
+    const audio=audioRef.current
+    if(!audio)return
+    const sampleRate=8000,samples=800,buffer=new ArrayBuffer(44+samples),view=new DataView(buffer)
+    const write=(offset,value)=>{for(let i=0;i<value.length;i++)view.setUint8(offset+i,value.charCodeAt(i))}
+    write(0,'RIFF');view.setUint32(4,36+samples,true);write(8,'WAVE');write(12,'fmt ');view.setUint32(16,16,true);view.setUint16(20,1,true);view.setUint16(22,1,true);view.setUint32(24,sampleRate,true);view.setUint32(28,sampleRate,true);view.setUint16(32,1,true);view.setUint16(34,8,true);write(36,'data');view.setUint32(40,samples,true)
+    new Uint8Array(buffer,44).fill(128)
+    audio.muted=true;audio.src=URL.createObjectURL(new Blob([buffer],{type:'audio/wav'}))
+    audio.play().then(()=>{audio.pause();audio.currentTime=0;audio.muted=false}).catch(()=>{audio.muted=false})
   }
-  function speak(text, fromUserGesture = false) {
-    if (!voiceEnabled || !('speechSynthesis' in window)) return
-    const cleanText = String(text || '').replace(/```[\s\S]*?```/g, ' code block omitted ').replace(/[*_#`]/g, '').trim()
-    if (!cleanText) return
-    const synth = window.speechSynthesis
-    // Avoid cancel()+speak() in the same tick; Safari/iOS can drop the new utterance.
-    synth.cancel()
-    const utterance = new SpeechSynthesisUtterance(cleanText.slice(0, 3500))
-    utterance.lang = chooseVoice(synth.getVoices())?.lang || 'en-US'
-    utterance.rate = 0.94
-    utterance.pitch = 0.83
-    utterance.volume = 1
-    utterance.voice = chooseVoice(synth.getVoices())
-    utterance.onstart = () => setVoiceStatus('Speaking')
-    utterance.onend = () => setVoiceStatus('Voice ready')
-    utterance.onerror = event => {
-      if (event.error !== 'canceled' && event.error !== 'interrupted') {
-        setVoiceStatus('Voice playback failed. Tap Test voice to restart audio.')
-        setError('JARVIS replied, but mobile speech playback failed. Tap Test voice, then try again.')
+  function splitSpeech(text) {
+    const clean=String(text||'').replace(/[*_#]/g,' ').replace(/https?:\/\/\S+/g,'link omitted').replace(/\s+/g,' ').trim()
+    const sentences=clean.match(/[^.!?]+[.!?]?/g)||[clean],chunks=[]
+    let chunk=''
+    for(const sentence of sentences){
+      for(const word of sentence.trim().split(/\s+/)){
+        if(!word||word.length>180)continue
+        if(chunk&&chunk.length+word.length+1>180){chunks.push(chunk);chunk=''}
+        chunk=chunk?chunk+' '+word:word
       }
     }
-    const start = () => {
-      try {
-        synth.resume()
-        synth.speak(utterance)
-        setVoiceStatus('Starting voice…')
-      } catch {
-        setVoiceStatus('Tap Test voice to enable audio')
-      }
-    }
-    if (fromUserGesture) start()
-    else window.setTimeout(start, 180)
+    if(chunk)chunks.push(chunk)
+    return chunks.slice(0,12)
   }
-  function testVoice() {
-    if (!('speechSynthesis' in window)) return
-    setError('')
-    setVoiceStatus('Testing voice…')
-    // On iOS Safari, cancel() immediately before speak() can cancel the
-    // newly queued utterance as well. Keep the test in the tap's user gesture
-    // and do not clear the queue unless something is actually speaking.
-    const synth = window.speechSynthesis
-    if (synth.speaking || synth.pending) synth.cancel()
-    const utterance = new SpeechSynthesisUtterance('Hello. JARVIS systems are online and ready.')
-    const voice = chooseVoice(window.speechSynthesis.getVoices())
-    if (voice) { utterance.voice = voice; utterance.lang = voice.lang }
-    else utterance.lang = 'en-US'
-    utterance.rate = 0.94
-    utterance.pitch = 0.83
-    utterance.onstart = () => setVoiceStatus('Speaking test')
-    utterance.onend = () => setVoiceStatus('Voice ready')
-    utterance.onerror = event => setVoiceStatus(event.error === 'not-allowed' ? 'Audio permission blocked' : 'Test failed — tap again')
-    try { synth.resume(); synth.speak(utterance) }
-    catch { setVoiceStatus('Tap again to enable audio') }
+  async function playChunk(text) {
+    const response=await fetch('/api/tts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text})})
+    if(!response.ok){const data=await response.json().catch(()=>({}));throw new Error(data.error||'TTS service could not generate audio.')}
+    const audio=audioRef.current
+    if(!audio)throw new Error('Audio player is unavailable.')
+    const blob=await response.blob(),previous=audio.dataset.objectUrl
+    if(previous)URL.revokeObjectURL(previous)
+    const url=URL.createObjectURL(blob)
+    audio.dataset.objectUrl=url;audio.src=url;audio.muted=false
+    await audio.play()
+    await new Promise((resolve,reject)=>{audio.onended=resolve;audio.onerror=()=>reject(new Error('Audio playback failed. Tap Test generated voice to enable sound on this device.'))})
+  }
+  function speak(text) {
+    if(!voiceEnabled)return
+    const chunks=splitSpeech(text)
+    if(!chunks.length)return
+    speechQueue.current=speechQueue.current.then(async()=>{
+      setVoiceStatus('Generating voice…')
+      for(const chunk of chunks)await playChunk(chunk)
+      setVoiceStatus('Voice ready')
+    }).catch(err=>{setVoiceStatus('Audio playback failed');setError(err.message||'JARVIS could not play audio. Tap Test generated voice and try again.')})
+  }
+  async function testVoice() {
+    setError('');setVoiceStatus('Testing generated audio…');unlockAudioFromTap()
+    try{await playChunk('Hello. JARVIS systems are online and ready.');setVoiceStatus('Voice ready')}
+    catch(err){setVoiceStatus('Test failed');setError(err.message||'Could not generate or play test audio.')}
   }
   function toggleVoice() {
-    const next = !voiceEnabled
+    const next=!voiceEnabled
     setVoiceEnabled(next)
-    try { localStorage.setItem('jarvis-voice-enabled', String(next)) } catch { /* Storage unavailable */ }
-    if (!next) {
-      window.speechSynthesis?.cancel()
-      setVoiceStatus('Voice output off')
-    } else {
-      // Prime speech from this explicit tap; iOS may block later async speech otherwise.
-      testVoice()
-    }
+    try{localStorage.setItem('jarvis-voice-enabled',String(next))}catch{/* Storage unavailable */}
+    if(!next){if(audioRef.current)audioRef.current.pause();setVoiceStatus('Voice output off')}
+    else{unlockAudioFromTap();testVoice()}
   }
   function toggleMic() {
     if (listening) { recognition.current?.stop(); return }
@@ -165,8 +130,8 @@ export default function JarvisDemo() {
           {busy && <p className="demoThinking" role="status">JARVIS is thinking…</p>}<div ref={bottom} />
         </div>
         {error && <div className="demoError" role="alert">{error}</div>}
-        <div className="demoVoiceControls"><button type="button" onClick={toggleVoice} disabled={!voiceSupported} aria-pressed={voiceEnabled}>{voiceEnabled ? 'Voice output: ON' : 'Voice output: OFF'}</button><label htmlFor="jarvisVoiceChoice" style={{display:"inline-flex",alignItems:"center",gap:8,flexWrap:"wrap"}}>Voice <select id="jarvisVoiceChoice" aria-label="JARVIS speech voice" disabled={!voiceSupported} value={selectedVoice} onChange={e => { const choice=e.target.value; setSelectedVoice(choice); window.speechSynthesis?.cancel(); try { localStorage.setItem("jarvis-voice-choice",choice) } catch { /* Storage unavailable */ } }}><option value="auto">Original automatic voice</option>{availableVoices.map(v => <option key={`${v.voiceURI}|${v.name}|${v.lang}`} value={`${v.voiceURI}|${v.name}|${v.lang}`}>{v.name} ({v.lang})</option>)}</select></label><button type="button" disabled={!voiceSupported} onClick={testVoice}>Test voice</button>{voiceStatus && <span className="demoVoiceStatus" role="status">{voiceStatus}</span>}<button type="button" onClick={toggleMic} disabled={!micSupported || busy} aria-pressed={listening}>{listening ? 'Stop listening' : 'Use microphone'}</button></div><form className="demoComposer" onSubmit={e => { e.preventDefault(); send(input) }}><label className="demoInputLabel" htmlFor="demoInput">Message JARVIS</label><input id="demoInput" value={input} maxLength={1000} disabled={busy} onChange={e => setInput(e.target.value)} placeholder="Type your message to JARVIS…" autoComplete="off" /><button type="submit" disabled={busy || !input.trim()}>SEND ↗</button></form>
-        <p className="demoFooter">Powered by Groq · Please don't share sensitive information.</p>
+        <div className="demoVoiceControls"><button type="button" onClick={toggleVoice} aria-pressed={voiceEnabled}>{voiceEnabled ? "Voice output: ON" : "Voice output: OFF"}</button><button type="button" onClick={testVoice}>Test generated voice</button>{voiceStatus && <span className="demoVoiceStatus" role="status">{voiceStatus}</span>}<button type="button" onClick={toggleMic} disabled={!micSupported || busy} aria-pressed={listening}>{listening ? "Stop listening" : "Use microphone"}</button></div><form className="demoComposer" onSubmit={e => { e.preventDefault(); send(input) }}><label className="demoInputLabel" htmlFor="demoInput">Message JARVIS</label><input id="demoInput" value={input} maxLength={1000} disabled={busy} onChange={e => setInput(e.target.value)} placeholder="Type your message to JARVIS…" autoComplete="off" /><button type="submit" disabled={busy || !input.trim()}>SEND ↗</button></form>
+        <audio ref={audioRef} preload="none" playsInline aria-hidden="true" style={{display:"none"}} /><p className="demoFooter">Powered by Groq · Please don't share sensitive information.</p>
       </div>
     </section>
   </main>

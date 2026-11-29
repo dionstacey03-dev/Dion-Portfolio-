@@ -79,8 +79,11 @@ export default function JarvisDemo() {
     if (!('speechSynthesis' in window)) return
     setError('')
     setVoiceStatus('Testing voice…')
-    // This call is deliberately made directly inside the tap handler for iOS Safari.
-    window.speechSynthesis.cancel()
+    // On iOS Safari, cancel() immediately before speak() can cancel the
+    // newly queued utterance as well. Keep the test in the tap's user gesture
+    // and do not clear the queue unless something is actually speaking.
+    const synth = window.speechSynthesis
+    if (synth.speaking || synth.pending) synth.cancel()
     const utterance = new SpeechSynthesisUtterance('Hello. JARVIS systems are online and ready.')
     const voice = chooseVoice(window.speechSynthesis.getVoices())
     if (voice) { utterance.voice = voice; utterance.lang = voice.lang }
@@ -90,7 +93,7 @@ export default function JarvisDemo() {
     utterance.onstart = () => setVoiceStatus('Speaking test')
     utterance.onend = () => setVoiceStatus('Voice ready')
     utterance.onerror = event => setVoiceStatus(event.error === 'not-allowed' ? 'Audio permission blocked' : 'Test failed — tap again')
-    try { window.speechSynthesis.resume(); window.speechSynthesis.speak(utterance) }
+    try { synth.resume(); synth.speak(utterance) }
     catch { setVoiceStatus('Tap again to enable audio') }
   }
   function toggleVoice() {

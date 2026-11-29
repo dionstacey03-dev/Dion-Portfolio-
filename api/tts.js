@@ -1,10 +1,30 @@
 const MAX_TEXT = 200
+const WINDOW_MS = 10 * 60 * 1000
+const MAX_REQUESTS_PER_WINDOW = 40
+const requestBuckets = new Map()
+function isRateLimited(req) {
+  const forwarded = req.headers?.['x-forwarded-for']
+  const ip = (Array.isArray(forwarded) ? forwarded[0] : String(forwarded || '').split(',')[0]).trim() || 'unknown'
+  const now = Date.now()
+  let bucket = requestBuckets.get(ip)
+  if (!bucket || now - bucket.startedAt >= WINDOW_MS) bucket = { startedAt: now, count: 0 }
+  bucket.count += 1
+  requestBuckets.set(ip, bucket)
+  if (requestBuckets.size > 5000) {
+    for (const [key, value] of requestBuckets) if (now - value.startedAt >= WINDOW_MS) requestBuckets.delete(key)
+  }
+  return bucket.count > MAX_REQUESTS_PER_WINDOW
+}
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store')
   res.setHeader('X-Content-Type-Options', 'nosniff')
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST')
     return res.status(405).json({ error: 'Method not allowed' })
+  }
+  if (isRateLimited(req)) {
+    res.setHeader('Retry-After', String(Math.ceil(WINDOW_MS / 1000)))
+    return res.status(429).json({ error: 'Too many voice requests. Please wait a few minutes before trying again.' })
   }
   const rawKey = process.env.GROQ_API_KEY || process.env.Groq_Api_Key || ''
   const key = rawKey.trim().replace(/^Bearer\s+/i, '').replace(/\s+/g, '')

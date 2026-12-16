@@ -48,20 +48,41 @@ RESPONSE RULES
 const LIMIT = 12
 const WINDOW_MS = 10 * 60 * 1000
 const MAX_REQUESTS_PER_WINDOW = 12
+const MAX_RATE_BUCKETS = 5000
 // Best-effort per-instance throttling. Serverless instances are ephemeral; use a
 // shared store (for example Upstash Redis) for enforceable cross-instance limits.
 const requestBuckets = new Map()
-function isRateLimited(req) {
+function isRateLimited(req, res) {
   const forwarded = req.headers?.['x-forwarded-for']
-  const ip = (Array.isArray(forwarded) ? forwarded[0] : String(forwarded || '').split(',')[0]).trim() || 'unknown'
+  const forwardedIp = Array.isArray(forwarded) ? forwarded[0] : String(forwarded || '').split(',')[0]
+  const ip = String(req.ip || forwardedIp || 'unknown').trim().slice(0, 128) || 'unknown'
   const now = Date.now()
   let bucket = requestBuckets.get(ip)
-  if (!bucket || now - bucket.startedAt >= WINDOW_MS) bucket = { startedAt: now, count: 0 }
-  bucket.count += 1
-  requestBuckets.set(ip, bucket)
-  if (requestBuckets.size > 5000) {
-    for (const [key, value] of requestBuckets) if (now - value.startedAt >= WINDOW_MS) requestBuckets.delete(key)
+
+  if (bucket && now - bucket.startedAt >= WINDOW_MS) {
+    requestBuckets.delete(ip)
+    bucket = undefined
   }
+
+  if (!bucket) {
+    if (requestBuckets.size >= MAX_RATE_BUCKETS) {
+      for (const [key, value] of requestBuckets) {
+        if (now - value.startedAt >= WINDOW_MS) requestBuckets.delete(key)
+      }
+    }
+    if (requestBuckets.size >= MAX_RATE_BUCKETS) {
+      res.setHeader('Retry-After', String(Math.ceil(WINDOW_MS / 1000)))
+      res.setHeader('RateLimit-Limit', String(MAX_REQUESTS_PER_WINDOW))
+      res.setHeader('RateLimit-Remaining', '0')
+      return true
+    }
+    bucket = { startedAt: now, count: 0 }
+    requestBuckets.set(ip, bucket)
+  }
+
+  bucket.count += 1
+  res.setHeader('RateLimit-Limit', String(MAX_REQUESTS_PER_WINDOW))
+  res.setHeader('RateLimit-Remaining', String(Math.max(0, MAX_REQUESTS_PER_WINDOW - bucket.count)))
   return bucket.count > MAX_REQUESTS_PER_WINDOW
 }
 export default async function handler(req, res) {
@@ -71,7 +92,7 @@ export default async function handler(req, res) {
     res.setHeader('Allow', 'POST')
     return res.status(405).json({ error: 'Method not allowed' })
   }
-  if (isRateLimited(req)) {
+  if (isRateLimited(req, res)) {
     res.setHeader('Retry-After', String(Math.ceil(WINDOW_MS / 1000)))
     return res.status(429).json({ error: 'Too many requests. Please wait a few minutes before trying again.' })
   }

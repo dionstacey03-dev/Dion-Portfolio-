@@ -32,6 +32,13 @@ The portfolio currently showcases 21 projects across AI, web applications and ex
 | CampusAI | Early-stage development | [GitHub](https://github.com/dionstacey03-dev/CampusAI) |
 | 3D Liquid Glass Portfolio | Experimental portfolio concept | [GitHub](https://github.com/dionstacey03-dev/dion-3d-portfolio) |
 
+| DOWNLYX | Live demo; media processing service requires backend configuration | [Live demo](https://downlyx-eight.vercel.app) · [GitHub](https://github.com/dionstacey03-dev/downlyx) |
+| SKYVANTA Weather Intelligence | In progress; deployment pending | [GitHub](https://github.com/dionstacey03-dev/SKYVANTA-Weather-Intelligence) |
+| GYMFLOW | Built; production deployment not confirmed | [GitHub](https://github.com/dionstacey03-dev/GYMFLOW) |
+| DRIVORA | In development; production resources not provisioned | [GitHub](https://github.com/dionstacey03-dev/DRIVORA---Smart-Vehicle-Rental-Platform) |
+| BLOCKVERSE 3D | Active development; major gameplay systems implemented | Repository link pending |
+| VELOCITY X | Phase 2 QA and graphics polish completed | Repository link pending |
+| NEXUS IQ | SVC Buildathon 2026 project; active development | Repository link pending |
 
 ## Run Locally
 

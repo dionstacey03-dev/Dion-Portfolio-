@@ -19,9 +19,14 @@ CURRENT PORTFOLIO PROJECTS
 11. NexPOS — point-of-sale project undergoing repository improvements; production deployment not authorized.
 12. CodeVerse Academy — programming-learning platform with course catalogue, learning progress, challenges, achievements and playground interface. React/TypeScript/Vite frontend; FastAPI backend source; some playground elements are interface-only.
 13. CampusAI — early-stage student dashboard. Subject cards and browser-local subject storage work; planner, assignments, exams and AI assistant remain placeholders/planned.
-14. VISIONX AI — browser-based object detection from camera or uploaded image using COCO-SSD and TensorFlow.js; processing is local in the browser.
-15. PYMASTER AI — Python learning platform with 30 lessons, six modules, examples, quizzes, browser-saved progress and isolated browser Python playground. AI tutoring is not configured.
 16. 3D Liquid Glass Portfolio — experimental 3D portfolio concept using React, Three.js, React Three Fiber, animations and dark/light themes.
+17. DOWNLYX — social-media media downloader interface; live demo exists, but media-processing service requires backend configuration.
+18. SKYVANTA Weather Intelligence — weather forecasting and intelligence platform; deployment pending.
+19. GYMFLOW — gym-management SaaS with role-based workspaces, members, attendance, memberships, payments, trainers, workouts, classes and equipment tracking; built, production deployment not confirmed.
+20. DRIVORA — Sri Lankan vehicle-rental platform using React, Hono, Prisma, Neon PostgreSQL schema, Vercel Blob helpers and Gemini concierge; production resources not provisioned.
+21. BLOCKVERSE 3D — Minecraft-inspired voxel game with first/third-person play, procedural characters, creature AI, NPC professions, swimming and creative flight; active development.
+22. VELOCITY X — open-world racing game with suspension physics, dynamic weather, day/night, traffic and AI racers; Phase 2 QA and graphics polish completed.
+23. NEXUS IQ — business-intelligence SaaS project for SVC Buildathon 2026; active development with OpenCode and Neon PostgreSQL.
 
 TECHNICAL SKILLS
 - Languages: Python, JavaScript, TypeScript, Java, HTML, CSS, SQL.

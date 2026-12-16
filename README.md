@@ -13,7 +13,7 @@ A responsive personal portfolio showcasing software engineering projects, techni
 
 ## Featured Projects
 
-The portfolio currently showcases 16 projects across AI, web applications and experimental work. Project labels distinguish live deployments from prototypes and active development.
+The portfolio currently showcases 21 projects across AI, web applications and experimental work. Project labels distinguish live deployments from prototypes and active development.
 
 | Project | Current status | Links |
 | --- | --- | --- |
@@ -30,10 +30,15 @@ The portfolio currently showcases 16 projects across AI, web applications and ex
 | NexPOS | In development | [GitHub](https://github.com/dionstacey03-dev/Nex-POS) |
 | CodeVerse Academy | In development; frontend repository published | [GitHub](https://github.com/dionstacey03-dev/CodeVerse-Academy) |
 | CampusAI | Early-stage development | [GitHub](https://github.com/dionstacey03-dev/CampusAI) |
-| VISIONX AI | Browser-based object-detection project | [GitHub](https://github.com/dionstacey03-dev/VISIONX-AI) |
-| PYMASTER AI | Python learning platform; development milestone | [GitHub](https://github.com/dionstacey03-dev/PYMASTER-AI) |
 | 3D Liquid Glass Portfolio | Experimental portfolio concept | [GitHub](https://github.com/dionstacey03-dev/dion-3d-portfolio) |
 
+| DOWNLYX | Live demo; media processing service requires backend configuration | [Live demo](https://downlyx-eight.vercel.app) · [GitHub](https://github.com/dionstacey03-dev/downlyx) |
+| SKYVANTA Weather Intelligence | In progress; deployment pending | [GitHub](https://github.com/dionstacey03-dev/SKYVANTA-Weather-Intelligence) |
+| GYMFLOW | Built; production deployment not confirmed | [GitHub](https://github.com/dionstacey03-dev/GYMFLOW) |
+| DRIVORA | In development; production resources not provisioned | [GitHub](https://github.com/dionstacey03-dev/DRIVORA---Smart-Vehicle-Rental-Platform) |
+| BLOCKVERSE 3D | Active development; major gameplay systems implemented | Repository link pending |
+| VELOCITY X | Phase 2 QA and graphics polish completed | Repository link pending |
+| NEXUS IQ | SVC Buildathon 2026 project; active development | Repository link pending |
 
 ## Run Locally
 

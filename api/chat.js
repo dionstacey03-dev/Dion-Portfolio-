@@ -19,9 +19,14 @@ CURRENT PORTFOLIO PROJECTS
 11. NexPOS — point-of-sale project undergoing repository improvements; production deployment not authorized.
 12. CodeVerse Academy — programming-learning platform with course catalogue, learning progress, challenges, achievements and playground interface. React/TypeScript/Vite frontend; FastAPI backend source; some playground elements are interface-only.
 13. CampusAI — early-stage student dashboard. Subject cards and browser-local subject storage work; planner, assignments, exams and AI assistant remain placeholders/planned.
-14. VISIONX AI — browser-based object detection from camera or uploaded image using COCO-SSD and TensorFlow.js; processing is local in the browser.
-15. PYMASTER AI — Python learning platform with 30 lessons, six modules, examples, quizzes, browser-saved progress and isolated browser Python playground. AI tutoring is not configured.
 16. 3D Liquid Glass Portfolio — experimental 3D portfolio concept using React, Three.js, React Three Fiber, animations and dark/light themes.
+17. DOWNLYX — social-media media downloader interface; live demo exists, but media-processing service requires backend configuration.
+18. SKYVANTA Weather Intelligence — weather forecasting and intelligence platform; deployment pending.
+19. GYMFLOW — gym-management SaaS with role-based workspaces, members, attendance, memberships, payments, trainers, workouts, classes and equipment tracking; built, production deployment not confirmed.
+20. DRIVORA — Sri Lankan vehicle-rental platform using React, Hono, Prisma, Neon PostgreSQL schema, Vercel Blob helpers and Gemini concierge; production resources not provisioned.
+21. BLOCKVERSE 3D — Minecraft-inspired voxel game with first/third-person play, procedural characters, creature AI, NPC professions, swimming and creative flight; active development.
+22. VELOCITY X — open-world racing game with suspension physics, dynamic weather, day/night, traffic and AI racers; Phase 2 QA and graphics polish completed.
+23. NEXUS IQ — business-intelligence SaaS project for SVC Buildathon 2026; active development with OpenCode and Neon PostgreSQL.
 
 TECHNICAL SKILLS
 - Languages: Python, JavaScript, TypeScript, Java, HTML, CSS, SQL.
@@ -48,20 +53,41 @@ RESPONSE RULES
 const LIMIT = 12
 const WINDOW_MS = 10 * 60 * 1000
 const MAX_REQUESTS_PER_WINDOW = 12
+const MAX_RATE_BUCKETS = 5000
 // Best-effort per-instance throttling. Serverless instances are ephemeral; use a
 // shared store (for example Upstash Redis) for enforceable cross-instance limits.
 const requestBuckets = new Map()
-function isRateLimited(req) {
+function isRateLimited(req, res) {
   const forwarded = req.headers?.['x-forwarded-for']
-  const ip = (Array.isArray(forwarded) ? forwarded[0] : String(forwarded || '').split(',')[0]).trim() || 'unknown'
+  const forwardedIp = Array.isArray(forwarded) ? forwarded[0] : String(forwarded || '').split(',')[0]
+  const ip = String(req.ip || forwardedIp || 'unknown').trim().slice(0, 128) || 'unknown'
   const now = Date.now()
   let bucket = requestBuckets.get(ip)
-  if (!bucket || now - bucket.startedAt >= WINDOW_MS) bucket = { startedAt: now, count: 0 }
-  bucket.count += 1
-  requestBuckets.set(ip, bucket)
-  if (requestBuckets.size > 5000) {
-    for (const [key, value] of requestBuckets) if (now - value.startedAt >= WINDOW_MS) requestBuckets.delete(key)
+
+  if (bucket && now - bucket.startedAt >= WINDOW_MS) {
+    requestBuckets.delete(ip)
+    bucket = undefined
   }
+
+  if (!bucket) {
+    if (requestBuckets.size >= MAX_RATE_BUCKETS) {
+      for (const [key, value] of requestBuckets) {
+        if (now - value.startedAt >= WINDOW_MS) requestBuckets.delete(key)
+      }
+    }
+    if (requestBuckets.size >= MAX_RATE_BUCKETS) {
+      res.setHeader('Retry-After', String(Math.ceil(WINDOW_MS / 1000)))
+      res.setHeader('RateLimit-Limit', String(MAX_REQUESTS_PER_WINDOW))
+      res.setHeader('RateLimit-Remaining', '0')
+      return true
+    }
+    bucket = { startedAt: now, count: 0 }
+    requestBuckets.set(ip, bucket)
+  }
+
+  bucket.count += 1
+  res.setHeader('RateLimit-Limit', String(MAX_REQUESTS_PER_WINDOW))
+  res.setHeader('RateLimit-Remaining', String(Math.max(0, MAX_REQUESTS_PER_WINDOW - bucket.count)))
   return bucket.count > MAX_REQUESTS_PER_WINDOW
 }
 export default async function handler(req, res) {
@@ -71,7 +97,7 @@ export default async function handler(req, res) {
     res.setHeader('Allow', 'POST')
     return res.status(405).json({ error: 'Method not allowed' })
   }
-  if (isRateLimited(req)) {
+  if (isRateLimited(req, res)) {
     res.setHeader('Retry-After', String(Math.ceil(WINDOW_MS / 1000)))
     return res.status(429).json({ error: 'Too many requests. Please wait a few minutes before trying again.' })
   }

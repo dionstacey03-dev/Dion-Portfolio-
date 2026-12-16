@@ -26,3 +26,36 @@
 .jarvisSection .jarvisOrb{width:70px;height:70px;background:radial-gradient(circle at 30% 25%,#e0faff,#83b8ff 35%,#6d66d9 70%,#282e6e);box-shadow:0 0 32px #799dff70,inset 0 2px 8px #ffffff88}
 @media(max-width:600px){.jarvisSection{padding:68px 18px}.jarvisSection>.sectionTitle{margin-bottom:30px}}
 @media(prefers-reduced-motion:reduce){.jarvisSection *{scroll-behavior:auto}}
+
+
+/* Refined assistant response cards */
+.jarvisConversation{gap:16px;padding:clamp(14px,2.5vw,24px);background:linear-gradient(145deg,rgba(112,154,218,.09),rgba(22,35,66,.18));}
+.jarvisBubble{max-width:min(88%,760px);padding:16px 19px;border:1px solid rgba(151,190,255,.16);border-radius:19px;box-shadow:0 9px 28px rgba(0,0,0,.12);animation:jarvisMessageIn .28s ease both;}
+.jarvisBubble.assistant{width:min(100%,820px);max-width:100%;padding:clamp(17px,2.8vw,25px);border-color:rgba(120,180,255,.24);border-radius:8px 21px 21px 21px;background:linear-gradient(135deg,rgba(38,70,116,.66),rgba(14,30,57,.76));box-shadow:0 14px 34px rgba(0,0,0,.17),inset 0 1px rgba(255,255,255,.08);}
+.jarvisBubble.user{border-color:rgba(106,190,255,.3);border-radius:20px 8px 20px 20px;background:linear-gradient(135deg,rgba(60,126,208,.34),rgba(55,91,160,.2));}
+.jarvisMessageHeader{display:flex;align-items:center;gap:9px;margin-bottom:14px;color:#eaf5ff;}
+.jarvisMessageHeader>strong{font-size:.83rem;letter-spacing:.06em;}
+.jarvisMessageAvatar{display:grid;place-items:center;width:29px;height:29px;border-radius:10px;background:linear-gradient(140deg,#9cecff,#6785ed 60%,#8067d9);color:#fff;font-size:.78rem;font-weight:800;box-shadow:0 0 17px rgba(104,167,255,.28);}
+.jarvisBubble.user .jarvisMessageAvatar{background:rgba(134,190,255,.2);color:#cfe8ff;box-shadow:none;}
+.jarvisMessageType{margin-left:auto;color:#8ebbe8;font-size:.62rem;font-weight:750;letter-spacing:.12em;}
+.jarvisMessageContent{gap:12px;color:#e4efff;font-size:clamp(.94rem,1.5vw,1.02rem);}
+.jarvisMessageContent p{line-height:1.78;color:#dce9fa;}
+.jarvisMessageContent h4{margin:7px 0 0;color:#a9eaff;font-size:1.02rem;letter-spacing:-.01em;}
+.jarvisMessageContent ul,.jarvisMessageContent ol{padding:13px 16px 13px 2.1rem;border:1px solid rgba(151,190,255,.13);border-radius:13px;background:rgba(111,159,220,.08);color:#dcecff;}
+.jarvisMessageContent li{padding-left:3px;line-height:1.7;}
+.jarvisMessageContent strong{color:#fff;font-weight:750;}
+.jarvisTableWrap{box-shadow:0 8px 22px rgba(0,0,0,.12);}
+.jarvisBubble.assistant .jarvisTable{min-width:0;}
+.jarvisBubble.assistant .jarvisTable th{color:#e8f6ff;}
+.jarvisBubble.assistant .jarvisTable td{color:#d8e8fa;}
+.jarvisForm{align-items:stretch;}
+.jarvisForm input{min-height:52px;}
+.jarvisForm button{min-width:94px;box-shadow:0 7px 20px rgba(73,127,219,.22);transition:transform .2s ease,filter .2s ease;}
+.jarvisForm button:not(:disabled):hover{transform:translateY(-2px);filter:brightness(1.12);}
+@keyframes jarvisMessageIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+:root[data-theme="light"] .jarvisBubble.assistant{background:linear-gradient(145deg,rgba(231,243,255,.97),rgba(215,232,252,.92));border-color:rgba(67,126,183,.24);box-shadow:0 12px 30px rgba(47,87,130,.1);}
+:root[data-theme="light"] .jarvisMessageHeader{color:#183858;}
+:root[data-theme="light"] .jarvisMessageContent,:root[data-theme="light"] .jarvisMessageContent p,:root[data-theme="light"] .jarvisMessageContent li{color:#294663;}
+:root[data-theme="light"] .jarvisMessageContent h4,:root[data-theme="light"] .jarvisMessageContent strong{color:#075d91;}
+@media(max-width:600px){.jarvisBubble{max-width:100%;width:100%;padding:15px}.jarvisMessageType{font-size:.55rem}.jarvisConversation{padding:11px}.jarvisForm button{flex:0 0 100%;min-height:48px}}
+@media(prefers-reduced-motion:reduce){.jarvisBubble{animation:none}.jarvisForm button{transition:none}}

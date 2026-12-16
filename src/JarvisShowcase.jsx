@@ -101,7 +101,7 @@ export default function JarvisShowcase() {
       <p className="jarvisIntro">Ask me about Dion's projects, skills and software engineering journey. Please don't share private or sensitive information.</p>
       <div className="jarvisConversation" aria-live="polite" aria-label="Conversation">
         {messages.length === 0 && <p>Ask me anything about Dion's portfolio to begin.</p>}
-        {messages.map((m,i)=><div className={m.role === 'user' ? 'jarvisBubble user' : 'jarvisBubble assistant'} key={i}><strong>{m.role === 'user' ? 'You' : 'JARVIS'}</strong><MessageContent content={m.content} /></div>)}
+        {messages.map((m,i)=><article className={m.role === 'user' ? 'jarvisBubble user' : 'jarvisBubble assistant'} key={i} aria-label={m.role === 'user' ? 'Your message' : 'JARVIS response'}><div className="jarvisMessageHeader"><span className="jarvisMessageAvatar" aria-hidden="true">{m.role === 'user' ? 'You' : '✦'}</span><strong>{m.role === 'user' ? 'You' : 'JARVIS'}</strong>{m.role === 'assistant' && <span className="jarvisMessageType">PORTFOLIO ASSISTANT</span>}</div><MessageContent content={m.content} /></article>)}
         {busy && <p role="status">JARVIS is thinking…</p>}
       </div>
       {messages.length === 0 && <div className="jarvisQuestions">{suggestions.map(s=><button type="button" className="jarvisQuestion" key={s} onClick={()=>{triggerHaptic(8);send(s)}}>{s}</button>)}</div>}

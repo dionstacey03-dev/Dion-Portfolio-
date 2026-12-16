@@ -25,7 +25,7 @@ CURRENT PORTFOLIO PROJECTS
 19. GYMFLOW — gym-management SaaS with role-based workspaces, members, attendance, memberships, payments, trainers, workouts, classes and equipment tracking; built, production deployment not confirmed.
 20. DRIVORA — Sri Lankan vehicle-rental platform using React, Hono, Prisma, Neon PostgreSQL schema, Vercel Blob helpers and Gemini concierge; production resources not provisioned.
 21. BLOCKVERSE 3D — Minecraft-inspired voxel game with first/third-person play, procedural characters, creature AI, NPC professions, swimming and creative flight; active development.
-22. VELOCITY X — open-world racing game with suspension physics, dynamic weather, day/night, traffic and AI racers; Phase 2 QA and graphics polish completed.
+20. VELOCITY X — open-world racing game currently in development in Google AI Studio, with multiple environments, vehicle suspension physics, dynamic weather, day/night lighting, traffic and competitive AI racers. It is still in progress and must not be described as completed; source publication is pending.
 23. NEXUS IQ — multi-tenant business-intelligence and marketing-operations SaaS with CRM, campaigns, content planning, workflow automation and role-based workspaces; active development with Neon PostgreSQL and Neon Auth.
 24. LUMEN Energy Intelligence — early-stage React/TypeScript/Vite and FastAPI energy dashboard using clearly labelled sample values; no live meter integration or verified billing.
 25. SMARTROLL AI — active-development school attendance management app with attendance dashboards, class views, role-oriented navigation and configured Gemini insights; review authentication and student-data protections before real use.

@@ -37,7 +37,7 @@ The portfolio currently showcases 26 projects across AI, web applications and ex
 | GYMFLOW | Built; production deployment not confirmed | [GitHub](https://github.com/dionstacey03-dev/GYMFLOW) |
 | DRIVORA | In development; production resources not provisioned | [GitHub](https://github.com/dionstacey03-dev/DRIVORA---Smart-Vehicle-Rental-Platform) |
 | BLOCKVERSE 3D | Active development; source repository is private | [Private repository](https://github.com/dionstacey03-dev/BLOCKVERSE-3D) |
-| VELOCITY X | Phase 2 QA and graphics polish completed; source upload pending | Repository not located |
+| VELOCITY X | In development in Google AI Studio; not completed | Source is still in Google AI Studio; repository publication pending |
 | NEXUS IQ | SVC Buildathon 2026 project; active development | [GitHub](https://github.com/dionstacey03-dev/NEXUS-IQ) |
 | LUMEN Energy Intelligence | Early-stage sample-data dashboard | [GitHub](https://github.com/dionstacey03-dev/LUMEN-Energy-Intelligence) |
 | SMARTROLL AI | Active development; production review required | [GitHub](https://github.com/dionstacey03-dev/SMARTROLL-AI) |

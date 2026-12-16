@@ -13,13 +13,13 @@ A responsive personal portfolio showcasing software engineering projects, techni
 
 ## Featured Projects
 
-The portfolio currently showcases 21 projects across AI, web applications and experimental work. Project labels distinguish live deployments from prototypes and active development.
+The portfolio currently showcases 26 projects across AI, web applications and experimental work. Project labels distinguish live deployments from prototypes and active development.
 
 | Project | Current status | Links |
 | --- | --- | --- |
 | JARVIS AI Assistant | Local assistant; browser demo available | [GitHub](https://github.com/dionstacey03-dev/JARVIS-AI-Assistant) · [Web demo](https://dion-portfolio-sigma.vercel.app/jarvis-demo) |
 | AI Smart Tourism Planner | Project with live demo | [Live demo](https://ai-smart-tourism-planner.vercel.app) · [GitHub](https://github.com/dionstacey03-dev/AI-Smart-Tourism-Planner) |
-| GreenRoute AI | Prototype; production verification pending | [GitHub](https://github.com/dionstacey03-dev/GreenRoute-AI) |
+| GreenRoute AI | Prototype; production verification pending; source repository is private | [Private repository](https://github.com/dionstacey03-dev/GreenRoute-AI) |
 | FocusFlow Mini | Live; LinkedIn launch published | [Live demo](https://focusflow-mini.vercel.app) · [GitHub](https://github.com/dionstacey03-dev/focusflow-mini) |
 | QR Studio | Completed; final functional checks passed 7/7 | [Live demo](https://qr-studio-fawn-three.vercel.app) · [GitHub](https://github.com/dionstacey03-dev/qr-studio) |
 | STUDIQ AI | Live on Vercel | [Live demo](https://studiq-ai-zeta.vercel.app/) · [GitHub](https://github.com/dionstacey03-dev/studiq-ai) |
@@ -36,9 +36,14 @@ The portfolio currently showcases 21 projects across AI, web applications and ex
 | SKYVANTA Weather Intelligence | In progress; deployment pending | [GitHub](https://github.com/dionstacey03-dev/SKYVANTA-Weather-Intelligence) |
 | GYMFLOW | Built; production deployment not confirmed | [GitHub](https://github.com/dionstacey03-dev/GYMFLOW) |
 | DRIVORA | In development; production resources not provisioned | [GitHub](https://github.com/dionstacey03-dev/DRIVORA---Smart-Vehicle-Rental-Platform) |
-| BLOCKVERSE 3D | Active development; major gameplay systems implemented | Repository link pending |
-| VELOCITY X | Phase 2 QA and graphics polish completed | Repository link pending |
-| NEXUS IQ | SVC Buildathon 2026 project; active development | Repository link pending |
+| BLOCKVERSE 3D | Active development; source repository is private | [Private repository](https://github.com/dionstacey03-dev/BLOCKVERSE-3D) |
+| VELOCITY X | Phase 2 QA and graphics polish completed; source upload pending | Repository not located |
+| NEXUS IQ | SVC Buildathon 2026 project; active development | [GitHub](https://github.com/dionstacey03-dev/NEXUS-IQ) |
+| LUMEN Energy Intelligence | Early-stage sample-data dashboard | [GitHub](https://github.com/dionstacey03-dev/LUMEN-Energy-Intelligence) |
+| SMARTROLL AI | Active development; production review required | [GitHub](https://github.com/dionstacey03-dev/SMARTROLL-AI) |
+| VitaNex HMS | Development; demonstration only | [GitHub](https://github.com/dionstacey03-dev/VitaNex-HMS) |
+| AEROVUE | Initial source upload; frontend only | [GitHub](https://github.com/dionstacey03-dev/AEROVUE) |
+| LUXORA | Initial implementation; production checks pending | [GitHub](https://github.com/dionstacey03-dev/LUXORA) |
 
 ## Run Locally
 

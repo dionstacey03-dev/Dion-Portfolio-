@@ -26,7 +26,12 @@ CURRENT PORTFOLIO PROJECTS
 20. DRIVORA — Sri Lankan vehicle-rental platform using React, Hono, Prisma, Neon PostgreSQL schema, Vercel Blob helpers and Gemini concierge; production resources not provisioned.
 21. BLOCKVERSE 3D — Minecraft-inspired voxel game with first/third-person play, procedural characters, creature AI, NPC professions, swimming and creative flight; active development.
 22. VELOCITY X — open-world racing game with suspension physics, dynamic weather, day/night, traffic and AI racers; Phase 2 QA and graphics polish completed.
-23. NEXUS IQ — business-intelligence SaaS project for SVC Buildathon 2026; active development with OpenCode and Neon PostgreSQL.
+23. NEXUS IQ — multi-tenant business-intelligence and marketing-operations SaaS with CRM, campaigns, content planning, workflow automation and role-based workspaces; active development with Neon PostgreSQL and Neon Auth.
+24. LUMEN Energy Intelligence — early-stage React/TypeScript/Vite and FastAPI energy dashboard using clearly labelled sample values; no live meter integration or verified billing.
+25. SMARTROLL AI — active-development school attendance management app with attendance dashboards, class views, role-oriented navigation and configured Gemini insights; review authentication and student-data protections before real use.
+26. VitaNex HMS — hospital-management software project for learning and demonstration only; not clinically validated or certified.
+27. AEROVUE — React/TypeScript/Vite frontend application; backend source was not included in the repository upload.
+28. LUXORA — premium restaurant digital experience with menu, dining concierge, ordering, reservations and operations; production readiness still requires integration and security verification.
 
 TECHNICAL SKILLS
 - Languages: Python, JavaScript, TypeScript, Java, HTML, CSS, SQL.

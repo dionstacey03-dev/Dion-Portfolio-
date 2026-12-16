@@ -13,7 +13,7 @@ A responsive personal portfolio showcasing software engineering projects, techni
 
 ## Featured Projects
 
-The portfolio currently showcases 16 projects across AI, web applications and experimental work. Project labels distinguish live deployments from prototypes and active development.
+The portfolio currently showcases 21 projects across AI, web applications and experimental work. Project labels distinguish live deployments from prototypes and active development.
 
 | Project | Current status | Links |
 | --- | --- | --- |
@@ -30,8 +30,6 @@ The portfolio currently showcases 16 projects across AI, web applications and ex
 | NexPOS | In development | [GitHub](https://github.com/dionstacey03-dev/Nex-POS) |
 | CodeVerse Academy | In development; frontend repository published | [GitHub](https://github.com/dionstacey03-dev/CodeVerse-Academy) |
 | CampusAI | Early-stage development | [GitHub](https://github.com/dionstacey03-dev/CampusAI) |
-| VISIONX AI | Browser-based object-detection project | [GitHub](https://github.com/dionstacey03-dev/VISIONX-AI) |
-| PYMASTER AI | Python learning platform; development milestone | [GitHub](https://github.com/dionstacey03-dev/PYMASTER-AI) |
 | 3D Liquid Glass Portfolio | Experimental portfolio concept | [GitHub](https://github.com/dionstacey03-dev/dion-3d-portfolio) |
 
 
